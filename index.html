@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>EcoTrack | CO₂ Emission Tracker</title>
+
+    <!-- Google Fonts -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link
+        rel="stylesheet"
+        href="style.css">
+
+    <link
+        rel="scriptsheet"
+        href="script.js">
+
+</head>
+
+<body>
+
+    <!-- Background Circles -->
+
+    <div class="bg-circle circle1"></div>
+    <div class="bg-circle circle2"></div>
+    <div class="bg-circle circle3"></div>
+
+
+    <div class="container">
+
+        <!-- Hero Section -->
+
+        <header class="hero">
+
+            <div class="logo">
+
+                <i class="fa-solid fa-leaf"></i>
+
+                <span>EcoTrack</span>
+
+            </div>
+
+            <h1>
+
+                Track Your
+
+                <span>Carbon Footprint</span>
+
+            </h1>
+
+            <p>
+
+                Build sustainable habits, reduce emissions,
+                earn eco points and unlock rewards.
+
+            </p>
+
+        </header>
+
+
+        <!-- Input Card -->
+
+        <section class="glass-card input-card">
+
+            <div class="card-title">
+
+                <i class="fa-solid fa-car-side"></i>
+
+                <h2>Travel Activity</h2>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>
+
+                    <i class="fa-solid fa-road"></i>
+
+                    Transport Mode
+
+                </label>
+
+                <select id="transportMode">
+
+                    <option value="car">
+
+                        🚗 Car
+
+                    </option>
+
+                    <option value="bike">
+
+                        🏍 Bike
+
+                    </option>
+
+                    <option value="bus">
+
+                        🚌 Bus
+
+                    </option>
+
+                    <option value="train">
+
+                        🚆 Train
+
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>
+
+                    <i class="fa-solid fa-gas-pump"></i>
+
+                    Fuel Type
+
+                </label>
+
+                <select id="fuelType">
+
+                    <option value="petrol">
+
+                        Petrol
+
+                    </option>
+
+                    <option value="diesel">
+
+                        Diesel
+
+                    </option>
+
+                    <option value="electric">
+
+                        Electric
+
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="two-column">
+
+                <div class="input-group">
+
+                    <label>
+
+                        <i class="fa-solid fa-route"></i>
+
+                        Distance (KM)
+
+                    </label>
+
+                    <input
+                        type="number"
+                        id="distance"
+                        placeholder="Example: 20">
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>
+
+                        <i class="fa-solid fa-gauge-high"></i>
+
+                        Mileage (KM/L)
+
+                    </label>
+
+                    <input
+                        type="number"
+                        id="mileage"
+                        placeholder="Example: 18">
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="logHabitBtn"
+                class="main-btn">
+
+                <i class="fa-solid fa-seedling"></i>
+
+                Log Eco Habit
+
+            </button>
+
+        </section>
+                <!-- Dashboard Section -->
+
+        <section class="glass-card dashboard-card">
+
+            <div class="card-title">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                <h2>Eco Dashboard</h2>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-star"></i>
+
+                    <h3>Eco Points</h3>
+
+                    <span id="ecoPoints">
+
+                        0
+
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-tree"></i>
+
+                    <h3>Trees Saved</h3>
+
+                    <span id="treesSaved">
+
+                        0
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- CO2 Progress Circle -->
+
+            <div class="co2-meter">
+
+                <div class="co2-pie-container">
+
+                    <svg
+                        class="co2-pie"
+                        viewBox="0 0 36 36">
+
+                        <!-- Background Circle -->
+
+                        <path
+                            class="bg-circle-meter"
+                            d="
+                            M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831
+                            "
+                        />
+
+                        <!-- Progress Circle -->
+
+                        <path
+                            id="co2Circle"
+                            class="progress-circle"
+                            stroke-dasharray="0,100"
+                            d="
+                            M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831
+                            "
+                        />
+
+                    </svg>
+
+
+                    <div class="co2-text">
+
+                        <h2 id="totalCO2">
+
+                            0 KG
+
+                        </h2>
+
+                        <p>
+
+                            CO₂ Saved
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Navigation Buttons -->
+
+        <section class="navigation">
+
+            <button id="showChallenges">
+
+                <i class="fa-solid fa-trophy"></i>
+
+                Weekly Challenges
+
+            </button>
+
+
+            <button id="showLeaderboard">
+
+                <i class="fa-solid fa-ranking-star"></i>
+
+                Leaderboard
+
+            </button>
+
+
+            <button id="showHistory">
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                History
+
+            </button>
+
+
+            <button id="showCoupons">
+
+                <i class="fa-solid fa-gift"></i>
+
+                Coupons
+
+            </button>
+
+        </section>
+
+
+        <!-- Dynamic Sections -->
+
+        <section
+            id="challenges"
+            class="glass-card section-box">
+
+        </section>
+
+
+        <section
+            id="leaderboard"
+            class="glass-card section-box">
+
+        </section>
+
+
+        <section
+            id="history"
+            class="glass-card section-box">
+
+        </section>
+
+
+        <section
+            id="coupons"
+            class="glass-card section-box">
+
+        </section>
+
+
+        <!-- Footer -->
+
+        <footer>
+
+            <p>
+
+                🌍 EcoTrack © 2026 |
+                Built for Sustainable Living
+
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
